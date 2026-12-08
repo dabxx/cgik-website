@@ -1,126 +1,89 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { ArrowRight, BookOpen, Clock3, Heart, Music2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import PageIntro from "../components/PageIntro";
+import Reveal from "../components/Reveal";
+import "../components/home.css";
 
-const Services = () => {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-white shadow-sm text-white">
-        <div className="max-w-6xl mx-auto px-6 py-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif text-blue-900 mb-4">
-            SERVICES & SERMONS
-          </h1>
-          <p className="text-lg text-blue-700 font-medium max-w-2xl mx-auto">
-            We believe that a church is meant to be a spiritual family that
-            builds up and encourages one another to become more like Christ. We
-            invite you to become a part of our fellowship at this garden city,
-            Bangalore.
-          </p>
+const gatherings = [
+  {
+    day: "Friday",
+    date: "A moment to pause",
+    icon: Heart,
+    services: [{ name: "Fasting Prayer", time: "10:30 AM – 1:00 PM" }],
+  },
+  {
+    day: "Saturday",
+    date: "Growing in faith",
+    icon: BookOpen,
+    services: [
+      { name: "Youth Prayer Cell", time: "7:00 PM – 9:00 PM" },
+      { name: "Prayer & Bible Study", time: "7:30 PM – 9:00 PM" },
+    ],
+  },
+  {
+    day: "Sunday",
+    date: "Worship together",
+    icon: Music2,
+    services: [
+      { name: "English Worship", time: "9:00 AM – 10:00 AM" },
+      { name: "Malayalam Worship", time: "10:00 AM – 12:30 PM" },
+      { name: "Sunday School", time: "9:00 AM – 10:00 AM" },
+      { name: "Youth Meeting (YPE)", time: "3rd Sunday · 12:00 PM – 1:00 PM" },
+    ],
+  },
+];
+
+const Services = () => (
+  <div className="cog-page cog-services">
+    <PageIntro
+      eyebrow="GATHER WITH US"
+      title={<>Come worship.<br /><em>Stay connected.</em></>}
+      description="Church is a spiritual family that builds one another up and encourages us to become more like Christ. We’d love for you to be part of our fellowship in Bengaluru."
+      image="/images/HeroBanner/BLR1.jpg"
+    />
+
+    <section className="cog-services__content" id="page-content">
+      <div className="cog-page-container">
+        <Reveal className="cog-page-section-heading">
+          <div className="cog-eyebrow"><span className="cog-eyebrow__line" />WEEKLY GATHERINGS</div>
+          <h2>Make room for <em>community.</em></h2>
+          <p>There’s something special about showing up for one another. Find a gathering that works for you.</p>
+        </Reveal>
+
+        <div className="cog-services__grid">
+          {gatherings.map(({ day, date, icon: Icon, services }, index) => (
+            <Reveal className={`cog-services__day cog-services__day--${day.toLowerCase()}`} key={day} delay={index * 0.1}>
+              <div className="cog-services__day-top">
+                <span className="cog-services__day-icon"><Icon size={20} /></span>
+                <span className="cog-services__day-index">0{index + 1} / WEEKLY</span>
+              </div>
+              <p className="cog-services__day-kicker">{date}</p>
+              <h3>{day}</h3>
+              <div className="cog-services__events">
+                {services.map((service) => (
+                  <div className="cog-services__event" key={service.name}>
+                    <span className="cog-services__event-dot" />
+                    <div><h4>{service.name}</h4><p><Clock3 size={13} />{service.time}</p></div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </div>
 
-      {/* Services Section */}
-      <div className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-blue-900 mb-4">
-              JOIN US
-            </h2>
-            <h3 className="text-xl md:text-2xl text-gray-600 mb-2">
-              BE A PART OF OUR FAMILY
-            </h3>
-            <div className="w-16 h-0.5 bg-gray-800 mx-auto"></div>
+        <Reveal className="cog-services__welcome">
+          <div className="cog-services__welcome-mark"><Music2 size={20} /></div>
+          <div>
+            <span className="cog-eyebrow">YOUR FIRST VISIT</span>
+            <h3>Come as you are. <em>You’re welcome here.</em></h3>
+            <p>Have a question before you join us? We’d be happy to help you plan your visit.</p>
           </div>
-
-          {/* Services Grid */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Friday Services */}
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">
-                FRIDAY
-              </h3>
-
-              <div className="space-y-2">
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    FASTING PRAYER
-                  </h4>
-                  <p className="text-gray-600">10:30 AM - 1:00 PM</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Saturday Services */}
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">
-                SATURDAY
-              </h3>
-
-              <div className="space-y-2">
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    YOUTH PRAYER CELL
-                  </h4>
-                  <p className="text-gray-600">7:00 PM - 9:00 PM</p>
-                </div>
-
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    PRAYER & BIBLE STUDY
-                  </h4>
-                  <p className="text-gray-600">7:30 PM - 9:00 PM</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Sunday Services */}
-            <div className="bg-white p-8 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">
-                SUNDAY
-              </h3>
-
-              <div className="space-y-2">
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    ENGLISH WORSHIP
-                  </h4>
-                  <p className="text-gray-600">09:00 AM - 10:00 AM</p>
-                </div>
-
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    MALAYALAM WORSHIP
-                  </h4>
-                  <p className="text-gray-600">10:00 AM - 12:30 PM</p>
-                </div>
-
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    SUNDAY SCHOOL
-                  </h4>
-                  <p className="text-gray-600">09:00 AM - 10:00 AM</p>
-                </div>
-
-                {/* <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    LADIES MINISTRY
-                  </h4>
-                  <p className="text-gray-600">7:00 PM - 8:00 PM</p>
-                </div> */}
-
-                <div className="text-center">
-                  <h4 className="font-semibold text-gray-700">
-                    YOUTH MEETING (YPE)
-                  </h4>
-                  <p className="text-gray-600">3rd Sunday 12:00 PM - 1:00 PM</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          <Link className="cog-button cog-button--dark" to="/contact">Get in touch <ArrowRight size={16} /></Link>
+        </Reveal>
       </div>
-    </div>
-  );
-};
+    </section>
+  </div>
+);
 
 export default Services;

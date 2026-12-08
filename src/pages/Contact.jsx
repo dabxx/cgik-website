@@ -11,6 +11,9 @@ import {
   XCircle,
   X,
 } from "lucide-react";
+import PageIntro from "../components/PageIntro";
+import Reveal from "../components/Reveal";
+import "../components/home.css";
 
 // Custom Toast Component
 const Toast = ({ message, type = "success", isVisible, onClose }) => {
@@ -52,7 +55,9 @@ const Toast = ({ message, type = "success", isVisible, onClose }) => {
           )}
         </div>
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close notification"
           className="flex-shrink-0 ml-4 text-gray-400 hover:text-gray-600 transition-colors"
         >
           <X className="w-4 h-4" />
@@ -183,7 +188,7 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
+    <div className="cog-page cog-contact">
       {/* Custom Toast */}
       <Toast
         message={toast.message}
@@ -192,21 +197,18 @@ export default function ContactUs() {
         onClose={hideToast}
       />
 
-      {/* Header Section */}
-      <div className="bg-white shadow-sm text-white">
-        <div className="max-w-6xl mx-auto px-6 py-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif text-blue-900 mb-4">Contact Us</h1>
-          <p className="text-lg text-blue-700 font-medium max-w-2xl mx-auto">
-            We'd love to hear from you. Get in touch with us for any questions,
-            prayer requests, or to learn more about our church community.
-          </p>
-        </div>
-      </div>
+      <PageIntro
+        eyebrow="WE’RE HERE FOR YOU"
+        title={<>Let’s start<br /><em>a conversation.</em></>}
+        description="Questions, prayer requests, or just want to know more? We’d love to hear from you and help you feel at home."
+        image="/images/HeroBanner/BLR2.jpg"
+      />
 
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 gap-12">
+      <section className="cog-contact__section" id="page-content">
+        <Reveal className="cog-contact__reveal">
+          <div className="cog-contact__layout cog-page-container">
           {/* Contact Form */}
-          <div className="bg-white rounded-xl shadow-lg p-8">
+          <div className="cog-contact__form-panel bg-white rounded-xl shadow-lg p-8">
             <div className="flex items-center mb-6">
               <MessageCircle className="w-6 h-6 text-blue-600 mr-3" />
               <h2 className="text-2xl font-serif text-gray-800">
@@ -360,9 +362,9 @@ export default function ContactUs() {
           </div>
 
           {/* Contact Information */}
-          <div className="space-y-8">
+          <div className="cog-contact__sidebar space-y-8">
             {/* Church Location */}
-            <div className="bg-white rounded-xl shadow-lg p-8">
+            <div className="cog-contact__info-card bg-white rounded-xl shadow-lg p-8">
               <div className="flex items-center mb-6">
                 <MapPin className="w-6 h-6 text-blue-600 mr-3" />
                 <h2 className="text-2xl font-serif text-gray-800">Visit Us</h2>
@@ -398,7 +400,7 @@ export default function ContactUs() {
             </div>
 
             {/* Service Times */}
-            <div className="bg-white rounded-xl shadow-lg p-8">
+            <div className="cog-contact__info-card bg-white rounded-xl shadow-lg p-8">
               <div className="flex items-center mb-6">
                 <Clock className="w-6 h-6 text-blue-600 mr-3" />
                 <h2 className="text-2xl font-serif text-gray-800">
@@ -441,7 +443,7 @@ export default function ContactUs() {
             </div>
 
             {/* Map */}
-            <div className="bg-white rounded-xl shadow-lg p-8">
+            <div className="cog-contact__map-card bg-white rounded-xl shadow-lg p-8">
               <h3 className="text-xl font-serif text-gray-800 mb-4">
                 Find Us on Map
               </h3>
@@ -455,6 +457,7 @@ export default function ContactUs() {
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  title="Map showing Church of God Koramangala"
                 ></iframe>
               </div>
             </div>
@@ -462,7 +465,7 @@ export default function ContactUs() {
         </div>
 
         {/* Additional Information */}
-        <div className="mt-16 bg-blue-50 rounded-xl p-8 text-center">
+        <div className="cog-contact__welcome mt-16 bg-blue-50 rounded-xl p-8 text-center">
           <h2 className="text-2xl font-serif text-gray-800 mb-4">
             New to Our Church?
           </h2>
@@ -485,25 +488,9 @@ export default function ContactUs() {
               All Ages Welcome
             </span>
           </div>
-        </div>
-      </div>
-
-      <style jsx>{`
-        @keyframes slide-in {
-          from {
-            transform: translateX(100%);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0);
-            opacity: 1;
-          }
-        }
-        
-        .animate-slide-in {
-          animation: slide-in 0.3s ease-out;
-        }
-      `}</style>
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 }

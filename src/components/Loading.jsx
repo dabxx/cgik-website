@@ -1,15 +1,15 @@
-// components/Loading.js
-import React from 'react';
+import React from "react";
+import "./home.css";
 
-const Loading = () => {
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-        <p className="mt-4 text-gray-600">Loading...</p>
+const Loading = () => (
+  <div className="cog-loading" role="status" aria-live="polite">
+    <div>
+      <div className="cog-loading__mark">
+        <img src="/images/logo.png" alt="" />
       </div>
+      <p>PREPARING YOUR VISIT</p>
     </div>
-  );
-};
+  </div>
+);
 
 export default Loading;

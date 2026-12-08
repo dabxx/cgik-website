@@ -1,5 +1,7 @@
 import { useToast } from "@chakra-ui/react";
 import { useState } from "react";
+import PageIntro from "../components/PageIntro";
+import "../components/home.css";
 
 const EMAILJS_SERVICE_ID = "service_9mj2pwa";
 const EMAILJS_TEMPLATE_ID = "template_8406nms";
@@ -765,24 +767,13 @@ ${fam.length ? fam.map((r) => `${r.name} | DOB: ${r.dob} | ${r.pob} | ${r.sex} |
   }
 
   return (
-    <div className="min-h-screen bg-[#dae1e3] text-black">
-      {/* Page Header */}
-      <div className="bg-white shadow-sm mb-6 sm:mb-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-center">
-          <p className="text-xs sm:text-sm font-semibold tracking-widest text-blue-500 uppercase mb-1">
-            Join the Body of Christ
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-serif text-blue-900 mb-4">
-            Church Membership
-          </h1>
-          <div className="w-16 h-1 bg-blue-400 mx-auto mb-4 rounded-full" />
-          <p className="text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed font-semibold">
-            Membership is more than a name on a list. It is a covenant
-            commitment to walk together in faith, serve one another in love, and
-            grow in the knowledge and grace of our Lord Jesus Christ.
-          </p>
-        </div>
-      </div>
+    <div className="cog-page cog-membership">
+      <PageIntro
+        eyebrow="TAKE YOUR NEXT STEP"
+        title={<>A place to belong.<br /><em>A family to grow with.</em></>}
+        description="Membership is more than a name on a list. It is a covenant commitment to walk together in faith, serve one another in love, and grow in the knowledge and grace of our Lord Jesus Christ."
+        image="/images/HeroBanner/home2.jpg"
+      />
 
       {/* Hidden print view */}
       <div
@@ -800,9 +791,9 @@ ${fam.length ? fam.map((r) => `${r.name} | DOB: ${r.dob} | ${r.pob} | ${r.sex} |
       </div>
 
       {/* Form */}
-      <div className="max-w-3xl mx-auto bg-[#ebe6cc] shadow-md mb-10">
+      <div className="cog-membership__form max-w-3xl mx-auto bg-[#ebe6cc] shadow-md mb-10" id="page-content">
         {/* Form Header */}
-        <div className="text-center py-4 px-4 border-b-2 border-gray-800">
+        <div className="cog-membership__form-heading text-center py-4 px-4 border-b-2 border-gray-800">
           <div className="flex items-center justify-center gap-3">
             <img
               src="/images/logo.png"
@@ -836,7 +827,7 @@ ${fam.length ? fam.map((r) => `${r.name} | DOB: ${r.dob} | ${r.pob} | ${r.sex} |
           MEMBERSHIP APPLICATION FORM
         </div>
 
-        <div className="p-4 sm:p-6 space-y-5">
+        <div className="cog-membership__form-body p-4 sm:p-6 space-y-5">
           {/* Intro box */}
           <div className="border border-gray-300 rounded-md p-3 text-sm space-y-1">
             <p>
@@ -1237,7 +1228,7 @@ ${fam.length ? fam.map((r) => `${r.name} | DOB: ${r.dob} | ${r.pob} | ${r.sex} |
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                     />
                   </svg>
-                  Submitting...
+                  {status === "pdf" ? "Preparing application..." : status === "uploading" ? "Uploading application..." : status === "email" ? "Sending confirmation..." : "Submitting..."}
                 </span>
               ) : (
                 "SUBMIT"

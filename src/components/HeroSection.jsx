@@ -1,127 +1,151 @@
-import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import "./home.css";
+
+const slides = [
+  {
+    image: "/images/HeroBanner/BLR1.jpg",
+    eyebrow: "A CHURCH FOR EVERY SEASON",
+    title: <>Find your place.<br />Grow in <em>grace.</em></>,
+    description:
+      "A welcoming community in the heart of Koramangala, worshipping God in Spirit and in Truth.",
+    imageAlt: "Bengaluru at golden hour",
+  },
+  {
+    image: "/images/HeroBanner/home2.jpg",
+    eyebrow: "FAITH IS BETTER TOGETHER",
+    title: <>Known by love.<br />Growing <em>together.</em></>,
+    description:
+      "Come as you are and find a community ready to walk alongside you in faith.",
+    imageAlt: "The Church of God Koramangala community",
+  },
+  {
+    image: "/images/HeroBanner/BLR2.jpg",
+    eyebrow: "ROOTED IN BENGALURU",
+    title: <>A place to belong.<br />A faith to <em>share.</em></>,
+    description:
+      "Join us for uplifting worship, meaningful fellowship, and the hope of the Gospel.",
+    imageAlt: "Bengaluru's Vidhana Soudha",
+  },
+  {
+    image: "/images/HeroBanner/BLR3.jpg",
+    eyebrow: "YOU ARE ALWAYS WELCOME",
+    title: <>Make room for<br /><em>something</em> beautiful.</>,
+    description:
+      "Whatever your story, there is a seat for you and a place to call home here.",
+    imageAlt: "Bengaluru city lights at night",
+  },
+];
 
 const HeroSection = () => {
-  // Array of background images - you can replace these with your actual church images
-  const backgroundImages = [
-    "/images/HeroBanner/home1.jpeg",
-    // "/images/HeroBanner/home2.jpg",
-    // "/images/HeroBanner/home3.jpg",
-    "/images/HeroBanner/BLR1.jpg",
-    "/images/HeroBanner/BLR2.jpg",
-    "/images/HeroBanner/BLR3.jpg",
-  ];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const active = slides[activeSlide];
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  // Auto-advance carousel every 5 seconds
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (reduceMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
 
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) =>
-        prevIndex === backgroundImages.length - 1 ? 0 : prevIndex + 1
-      );
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isAutoPlaying, backgroundImages.length]);
-
-  const goToPrevious = () => {
-    setIsAutoPlaying(false);
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === 0 ? backgroundImages.length - 1 : prevIndex - 1
-    );
-    // Resume auto-play after 10 seconds
-    setTimeout(() => setIsAutoPlaying(true), 10000);
-  };
-
-  const goToNext = () => {
-    setIsAutoPlaying(false);
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === backgroundImages.length - 1 ? 0 : prevIndex + 1
-    );
-    // Resume auto-play after 10 seconds
-    setTimeout(() => setIsAutoPlaying(true), 10000);
-  };
-
-  const goToSlide = (index) => {
-    setIsAutoPlaying(false);
-    setCurrentImageIndex(index);
-    // Resume auto-play after 10 seconds
-    setTimeout(() => setIsAutoPlaying(true), 10000);
+  const goToSlide = (direction) => {
+    setActiveSlide((current) => (current + direction + slides.length) % slides.length);
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image Carousel */}
-      <div className="absolute inset-0">
-        {backgroundImages.map((image, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out ${
-              index === currentImageIndex ? "opacity-60" : "opacity-0"
-            }`}
-            style={{ backgroundImage: `url(${image})` }}
-          />
-        ))}
+    <section className="cog-hero" aria-roledescription="carousel" aria-label="Welcome to Church of God Koramangala">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={active.image}
+          className="cog-hero__image"
+          style={{ backgroundImage: `url("${active.image}")` }}
+          role="img"
+          aria-label={active.imageAlt}
+          initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ opacity: { duration: 1.2 }, scale: { duration: 8, ease: "linear" } }}
+        />
+      </AnimatePresence>
+
+      <div className="cog-hero__shade" />
+      <div className="cog-hero__glow" aria-hidden="true" />
+      <div className="cog-hero__grain" aria-hidden="true" />
+
+      <div className="cog-hero__inner">
+        <motion.div
+          className="cog-hero__copy"
+          key={`copy-${activeSlide}`}
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="cog-eyebrow cog-hero__eyebrow">
+            <span className="cog-eyebrow__line" />
+            {active.eyebrow}
+          </div>
+          <h1 className="cog-hero__title">{active.title}</h1>
+          <p className="cog-hero__description">{active.description}</p>
+          <div className="cog-hero__actions">
+            <Link className="cog-button cog-button--gold" to="/contact">
+              Plan your visit <ArrowRight size={17} />
+            </Link>
+            <Link className="cog-hero__text-link" to="/about">
+              Discover our church <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </motion.div>
+
+        <motion.aside
+          className="cog-hero__visit-card"
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.7 }}
+        >
+          <div className="cog-hero__visit-heading">
+            <span className="cog-hero__visit-icon"><MapPin size={16} /></span>
+            <span>JOIN US THIS SUNDAY</span>
+          </div>
+          <p>Worship together.<br /><strong>Make yourself at home.</strong></p>
+          <Link to="/contact" aria-label="See service times and directions">
+            Service times & directions <ArrowRight size={15} />
+          </Link>
+        </motion.aside>
       </div>
 
-      {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-black bg-opacity-30"></div>
+      <div className="cog-hero__bottom">
+        <a className="cog-hero__scroll" href="#welcome">
+          <span className="cog-hero__scroll-icon"><ArrowDown size={14} /></span>
+          <span>SCROLL TO EXPLORE</span>
+        </a>
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
-        <p className="text-lg text-slate-300 mb-8 tracking-wide">
-          WELCOME TO CHURCH OF GOD KORAMANGALA, BANGALORE
-        </p>
-
-        <h2 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-          Looking for a place of worship in Bangalore?
-        </h2>
-
-        <p className="text-2xl md:text-4xl font-light mb-12 leading-relaxed text-slate-200">
-          Come join us for a fellowship, worshiping God in Spirit and in Truth,
-          at the heart of the Garden city.
-        </p>
-
-        <button className="bg-purple-500 hover:bg-purple-600 text-white px-8 py-3 rounded-full text-lg font-medium transition-colors duration-300 shadow-lg hover:shadow-xl">
-          READ MORE →
-        </button>
-      </div>
-
-      {/* Navigation Arrows */}
-      <button
-        onClick={goToPrevious}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-purple-300 transition-colors z-20 bg-black bg-opacity-30 rounded-full p-2 hover:bg-opacity-50"
-        aria-label="Previous image"
-      >
-        <ChevronLeft className="w-8 h-8" />
-      </button>
-
-      <button
-        onClick={goToNext}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-purple-300 transition-colors z-20 bg-black bg-opacity-30 rounded-full p-2 hover:bg-opacity-50"
-        aria-label="Next image"
-      >
-        <ChevronRight className="w-8 h-8" />
-      </button>
-
-      {/* Carousel Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-        {backgroundImages.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentImageIndex
-                ? "bg-white scale-125"
-                : "bg-white bg-opacity-50 hover:bg-opacity-75"
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+        <div className="cog-hero__controls" aria-label="Carousel controls">
+          <span className="cog-hero__count">
+            <strong>0{activeSlide + 1}</strong><i />0{slides.length}
+          </span>
+          <div className="cog-hero__progress">
+            {slides.map((slide, index) => (
+              <button
+                type="button"
+                key={slide.image}
+                className={`cog-hero__dot${index === activeSlide ? " is-active" : ""}`}
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show slide ${index + 1}: ${slide.eyebrow}`}
+                aria-current={index === activeSlide ? "true" : undefined}
+              />
+            ))}
+          </div>
+          <button type="button" className="cog-hero__arrow" onClick={() => goToSlide(-1)} aria-label="Previous slide">
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" className="cog-hero__arrow" onClick={() => goToSlide(1)} aria-label="Next slide">
+            <ChevronRight size={18} />
+          </button>
+        </div>
       </div>
     </section>
   );
