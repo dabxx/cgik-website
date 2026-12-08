@@ -1,24 +1,28 @@
-// pages/NotFound.js
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import "../components/home.css";
 
 const NotFound = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-gray-800 mb-4">404</h1>
-        <h2 className="text-2xl font-semibold text-gray-600 mb-4">Page Not Found</h2>
-        <p className="text-gray-500 mb-8">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <Link
-          to="/home"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
-        >
-          Go Home
-        </Link>
-      </div>
-    </div>
+    <section className="cog-not-found">
+      <div className="cog-not-found__orbit" aria-hidden="true" />
+      <motion.div
+        className="cog-not-found__content"
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+      >
+        <span>CHURCH OF GOD · KORAMANGALA</span>
+        <h1>404</h1>
+        <h2>This page wandered off.</h2>
+        <p>We can’t find what you’re looking for, but there’s always a way home.</p>
+        <Link className="cog-button cog-button--gold" to="/home"><ArrowLeft size={16} /> Back to home <ArrowRight size={15} /></Link>
+      </motion.div>
+    </section>
   );
 };
 

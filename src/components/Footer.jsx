@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 
 const Footer = () => {
   const quickLinks = [
-    "About Us",
-    "Our Services",
-    "Ministries",
-    "Events",
-    "Contact",
+    { label: "About Us", path: "/about" },
+    { label: "Our Services", path: "/services" },
+    { label: "Ministries", path: "/ministries" },
+    { label: "Church History", path: "/history" },
+    { label: "Contact", path: "/contact" },
   ];
 
   const serviceTimes = [
@@ -26,7 +26,7 @@ const Footer = () => {
   const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
   return (
-    <footer className="bg-slate-800 text-white py-12">
+    <footer className="cog-footer bg-slate-800 text-white py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Church Info */}
@@ -46,15 +46,14 @@ const Footer = () => {
           <div>
             <h5 className="font-bold mb-4">Quick Links</h5>
             <ul className="space-y-2 text-sm">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a
-                    href="#"
-                    {...newTab}
+              {quickLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
                     className="text-slate-400 hover:text-white transition-colors"
                   >
-                    {link}
-                  </a>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

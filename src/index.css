@@ -1,23 +1,26 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-sans: "Source Sans Pro", sans-serif;
+  --font-sans: "DM Sans", "Source Sans Pro", sans-serif;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #000;
-  color: #fff;
+  background-color: #f8f8f5;
+  color: #25364a;
 }
 
 code {
-  font-family: serif;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 input,
